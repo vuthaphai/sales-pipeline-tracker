@@ -1,0 +1,55 @@
+# Prompt Explanation
+
+## Original Prompt
+
+> Build me a simple sales pipeline tracker as an artifact that I can open on my phone. Each deal has a company name, a contact, a value in dollars and a stage: Lead, Qualified, Proposal, Won or Lost. Show the deals in columns by stage, let me move a deal to the next stage with one tap, and show the total value of each stage at the top. Start it with five example deals so I can see how it works, and make it easy to use on a small screen.
+
+---
+
+## 1) `prompt-po.md` vs original prompt
+
+### Original prompt
+- Short, natural-language request
+- Good for quickly telling the app idea
+- Leaves some behavior open to interpretation (ambiguous), for example:
+  - Is `Lost` a final stage?
+  - Should add/edit/delete be included?
+  - Should data persist after refresh?
+  - Should it support only phone, or also tablet/desktop?
+
+### `prompt-po.md`
+- More structured and implementation-ready
+- Uses explicit requirement bullets
+- Defines clear stage flow and final states:
+  - `Lead -> Qualified -> Proposal -> Won`
+  - Non-final deals can be marked `Lost`
+  - `Won` and `Lost` are final stages
+- Explicitly includes:
+  - Top **Pipeline Totals** summary
+  - Add/Edit/Delete actions
+  - Local storage persistence
+  - Responsive behavior (phone/tablet/desktop)
+
+### Why `prompt-po.md` is better for building
+- Reduces ambiguity and misinterpretation
+- Makes implementation and validation straightforward
+- Produces more consistent output across different coding agents/models
+
+---
+
+## 2) What prompting technique is used in `prompt-po.md`?
+
+It uses a **structured specification prompt** technique (PRD-lite), also called:
+- **Spec-driven prompting**
+- **Constraint-based prompting**
+
+Instead of only describing the idea, it converts intent into:
+- Explicit requirements
+- Rules/flows
+- Data constraints
+- UX/responsiveness constraints
+
+### Benefit of this technique
+- Higher reliability for code generation
+- Fewer back-and-forth corrections
+- Easier handoff to developers/agents and easier testing

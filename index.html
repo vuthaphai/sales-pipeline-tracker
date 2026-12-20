@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sales Pipeline Tracker</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1a1f2c;
+      --muted: #64748b;
+      --border: #dbe3ef;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --secondary: #64748b;
+      --success: #15803d;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .app {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    h1 {
+      margin: 4px 0 14px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .status {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      color: var(--danger);
+      min-height: 1rem;
+    }
+
+    .status.ok {
+      color: var(--success);
+    }
+
+    .deal-form {
+      display: grid;
+      gap: 8px;
+    }
+
+    .deal-form-grid {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: 1fr;
+    }
+
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      padding: 8px;
+      font-size: 0.9rem;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(170px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pipeline-summary {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 10px;
+    }
+
+    .summary-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .summary-value {
+      margin: 2px 0 0;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-header {
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      border-radius: 12px 12px 0 0;
+      z-index: 1;
+    }
+
+    .stage-name {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .stage-total {
+      margin-top: 2px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .deals {
+      list-style: none;
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .deal {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfdff;
+      padding: 10px;
+    }
+
+    .company {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .contact {
+      margin: 2px 0 6px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .value {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    .deal-actions,
+    .deal-manage-actions {
+      display: grid;
+      gap: 6px;
+    }
+
+    .button-secondary {
+      background: var(--secondary);
+    }
+
+    .button-danger {
+      background: var(--danger);
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: default;
+    }
+
+    .empty-note {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 0;
+      padding: 2px 10px 10px;
+    }
+
+    @media (max-width: 480px) {
+      .app {
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+      }
+
+      .board {
+        gap: 10px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .deal-form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pipeline-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .board {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        overflow-x: visible;
+      }
+
+      .stage {
+        min-height: 280px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .deal-form-grid {
+        grid-template-columns: 1.1fr 1fr 0.7fr 0.8fr;
+      }
+
+      .form-actions {
+        grid-template-columns: 180px 180px;
+        justify-content: start;
+      }
+
+      .pipeline-summary {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .board {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>Sales Pipeline Tracker</h1>
+
+    <section class="controls" aria-label="Deal controls">
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <form id="dealForm" class="deal-form">
+        <div class="deal-form-grid">
+          <label>
+            Company
+            <input id="companyInput" name="company" required>
+          </label>
+          <label>
+            Contact
+            <input id="contactInput" name="contact" required>
+          </label>
+          <label>
+            Value (USD)
+            <input id="valueInput" name="value" type="number" min="1" step="1" required>
+          </label>
+          <label>
+            Stage
+            <select id="stageInput" name="stage"></select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="submitButton" type="submit">Add deal</button>
+          <button id="cancelButton" type="button" class="button-secondary" disabled>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="pipelineSummary" class="pipeline-summary" aria-label="Pipeline totals by stage"></section>
+
+    <section id="board" class="board" aria-label="Sales pipeline board"></section>
+  </main>
+
+  <script>
+    const stages = ["Lead", "Qualified", "Proposal", "Won", "Lost"];
+    const nextStageMap = {
+      Lead: "Qualified",
+      Qualified: "Proposal",
+      Proposal: "Won"
+    };
+    const storageKey = "sales-pipeline-tracker-v1";
+    const starterDeals = [
+      { id: 1, company: "Acme Corp", contact: "Mia Turner", value: 12500, stage: "Lead" },
+      { id: 2, company: "BrightLabs", contact: "Noah Reed", value: 8000, stage: "Qualified" },
+      { id: 3, company: "Cedar Systems", contact: "Ava Stone", value: 22000, stage: "Proposal" },
+      { id: 4, company: "Dynamo Retail", contact: "Liam Chen", value: 15000, stage: "Won" },
+      { id: 5, company: "Evergreen Media", contact: "Sofia Price", value: 5400, stage: "Lost" }
+    ];
+
+    const boardEl = document.getElementById("board");
+    const pipelineSummaryEl = document.getElementById("pipelineSummary");
+    const dealForm = document.getElementById("dealForm");
+    const companyInput = document.getElementById("companyInput");
+    const contactInput = document.getElementById("contactInput");
+    const valueInput = document.getElementById("valueInput");
+    const stageInput = document.getElementById("stageInput");
+    const submitButton = document.getElementById("submitButton");
+    const cancelButton = document.getElementById("cancelButton");
+    const statusEl = document.getElementById("status");
+    const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+    let deals = loadDeals();
+    let editingDealId = null;
+    let nextDealId = getNextDealId(deals);
+
+    initStageOptions();
+    wireEvents();
+    render();
+
+    function initStageOptions() {
+      stages.forEach((stage) => {
+        const option = document.createElement("option");
+        option.value = stage;
+        option.textContent = stage;
+        stageInput.appendChild(option);
+      });
+      stageInput.value = "Lead";
+    }
+
+    function wireEvents() {
+      dealForm.addEventListener("submit", onSubmitDeal);
+      cancelButton.addEventListener("click", resetForm);
+    }
+
+    function setStatus(message, isError) {
+      statusEl.textContent = message;
+      statusEl.className = isError ? "status" : "status ok";
+    }
+
+    function clearStatus() {
+      statusEl.textContent = "";
+      statusEl.className = "status";
+    }
+
+    function loadDeals() {
+      const saved = localStorage.getItem(storageKey);
+      if (!saved) {
+        saveDeals(starterDeals);
+        return starterDeals.map(cloneDeal);
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(saved);
+      } catch (error) {
+        console.error("Could not parse saved deals.", error);
+        setStatus("Saved data is invalid. Reset to starter deals.", true);
+        saveDeals(starterDeals);
+        return starterDeals.map(cloneDeal);
+      }
+
+      if (!Array.isArray(parsed)) {
+        setStatus("Saved data format is invalid. Reset to starter deals.", true);
+        saveDeals(starterDeals);
+        return starterDeals.map(cloneDeal);
+      }
+
+      const normalized = parsed
+        .map(normalizeDeal)
+        .filter((deal) => deal !== null);
+
+      if (normalized.length === 0) {
+        setStatus("No valid saved deals found. Reset to starter deals.", true);
+        saveDeals(starterDeals);
+        return starterDeals.map(cloneDeal);
+      }
+
+      return normalized;
+    }
+
+    function saveDeals(dealsToSave) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(dealsToSave));
+        return true;
+      } catch (error) {
+        console.error("Could not save deals.", error);
+        setStatus("Could not save changes on this browser.", true);
+        return false;
+      }
+    }
+
+    function cloneDeal(deal) {
+      return {
+        id: deal.id,
+        company: deal.company,
+        contact: deal.contact,
+        value: deal.value,
+        stage: deal.stage
+      };
+    }
+
+    function normalizeDeal(deal) {
+      if (!deal || typeof deal !== "object") {
+        return null;
+      }
+
+      const id = Number(deal.id);
+      const value = Number(deal.value);
+      const company = String(deal.company || "").trim();
+      const contact = String(deal.contact || "").trim();
+      const stage = String(deal.stage || "");
+
+      if (!Number.isInteger(id) || id < 1) {
+        return null;
+      }
+      if (!company || !contact || !Number.isFinite(value) || value <= 0) {
+        return null;
+      }
+      if (!stages.includes(stage)) {
+        return null;
+      }
+
+      return { id, company, contact, value, stage };
+    }
+
+    function getNextDealId(dealList) {
+      if (dealList.length === 0) {
+        return 1;
+      }
+
+      const maxId = dealList.reduce((max, deal) => Math.max(max, deal.id), 0);
+      return maxId + 1;
+    }
+
+    function moveToNextStage(dealId) {
+      const deal = deals.find((d) => d.id === dealId);
+      if (!deal) {
+        return;
+      }
+
+      const nextStage = nextStageMap[deal.stage];
+      if (!nextStage) {
+        return;
+      }
+
+      deal.stage = nextStage;
+      if (saveDeals(deals)) {
+        clearStatus();
+      }
+      render();
+    }
+
+    function markAsLost(dealId) {
+      const deal = deals.find((d) => d.id === dealId);
+      if (!deal || deal.stage === "Won" || deal.stage === "Lost") {
+        return;
+      }
+
+      deal.stage = "Lost";
+      if (saveDeals(deals)) {
+        clearStatus();
+      }
+      render();
+    }
+
+    function editDeal(dealId) {
+      const deal = deals.find((d) => d.id === dealId);
+      if (!deal) {
+        return;
+      }
+
+      editingDealId = deal.id;
+      companyInput.value = deal.company;
+      contactInput.value = deal.contact;
+      valueInput.value = String(deal.value);
+      stageInput.value = deal.stage;
+      submitButton.textContent = "Update deal";
+      cancelButton.disabled = false;
+      clearStatus();
+      companyInput.focus();
+    }
+
+    function deleteDeal(dealId) {
+      deals = deals.filter((d) => d.id !== dealId);
+      if (editingDealId === dealId) {
+        resetForm();
+      }
+      if (saveDeals(deals)) {
+        setStatus("Deal deleted.", false);
+      }
+      render();
+    }
+
+    function onSubmitDeal(event) {
+      event.preventDefault();
+
+      const company = companyInput.value.trim();
+      const contact = contactInput.value.trim();
+      const value = Number(valueInput.value);
+      const stage = stageInput.value;
+
+      if (!company || !contact || !Number.isFinite(value) || value <= 0 || !stages.includes(stage)) {
+        setStatus("Please provide valid company, contact, value, and stage.", true);
+        return;
+      }
+
+      if (editingDealId === null) {
+        deals.push({
+          id: nextDealId,
+          company,
+          contact,
+          value,
+          stage
+        });
+        nextDealId += 1;
+        if (saveDeals(deals)) {
+          setStatus("Deal added.", false);
+        }
+      } else {
+        const deal = deals.find((d) => d.id === editingDealId);
+        if (!deal) {
+          setStatus("Could not update this deal.", true);
+          return;
+        }
+
+        deal.company = company;
+        deal.contact = contact;
+        deal.value = value;
+        deal.stage = stage;
+
+        if (saveDeals(deals)) {
+          setStatus("Deal updated.", false);
+        }
+      }
+
+      resetForm(false);
+      render();
+    }
+
+    function resetForm(clearMessage) {
+      editingDealId = null;
+      dealForm.reset();
+      stageInput.value = "Lead";
+      submitButton.textContent = "Add deal";
+      cancelButton.disabled = true;
+      if (clearMessage !== false) {
+        clearStatus();
+      }
+    }
+
+    function stageTotal(stageName) {
+      return deals
+        .filter((d) => d.stage === stageName)
+        .reduce((sum, d) => sum + d.value, 0);
+    }
+
+    function renderSummary() {
+      pipelineSummaryEl.innerHTML = "";
+
+      const pipelineTotal = deals.reduce((sum, deal) => sum + deal.value, 0);
+      const allCards = [{ label: "Total Pipeline", value: pipelineTotal }]
+        .concat(stages.map((stage) => ({ label: stage, value: stageTotal(stage) })));
+
+      allCards.forEach((card) => {
+        const cardEl = document.createElement("article");
+        cardEl.className = "summary-card";
+        cardEl.innerHTML = `
+          <p class="summary-label">${card.label}</p>
+          <p class="summary-value">${money.format(card.value)}</p>
+        `;
+        pipelineSummaryEl.appendChild(cardEl);
+      });
+    }
+
+    function render() {
+      renderSummary();
+      boardEl.innerHTML = "";
+
+      stages.forEach((stage) => {
+        const stageDeals = deals.filter((d) => d.stage === stage);
+        const column = document.createElement("article");
+        column.className = "stage";
+
+        const header = document.createElement("header");
+        header.className = "stage-header";
+        header.innerHTML = `
+          <h2 class="stage-name">${stage}</h2>
+          <div class="stage-total">${money.format(stageTotal(stage))}</div>
+        `;
+
+        const list = document.createElement("ul");
+        list.className = "deals";
+
+        if (stageDeals.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty-note";
+          empty.textContent = "No deals";
+          list.appendChild(empty);
+        } else {
+          stageDeals.forEach((deal) => {
+            const item = document.createElement("li");
+            item.className = "deal";
+
+            const isFinalStage = stage === "Won" || stage === "Lost";
+            item.innerHTML = `
+              <h3 class="company">${deal.company}</h3>
+              <p class="contact">${deal.contact}</p>
+              <p class="value">${money.format(deal.value)}</p>
+            `;
+
+            if (isFinalStage) {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.disabled = true;
+              button.textContent = "Final stage";
+              item.appendChild(button);
+            } else {
+              const actions = document.createElement("div");
+              actions.className = "deal-actions";
+
+              const nextButton = document.createElement("button");
+              nextButton.type = "button";
+              nextButton.textContent = `Move to ${nextStageMap[stage]}`;
+              nextButton.addEventListener("click", () => moveToNextStage(deal.id));
+
+              const lostButton = document.createElement("button");
+              lostButton.type = "button";
+              lostButton.className = "button-secondary";
+              lostButton.textContent = "Mark as Lost";
+              lostButton.addEventListener("click", () => markAsLost(deal.id));
+
+              actions.appendChild(nextButton);
+              actions.appendChild(lostButton);
+              item.appendChild(actions);
+            }
+
+            const manageActions = document.createElement("div");
+            manageActions.className = "deal-manage-actions";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "button-secondary";
+            editButton.textContent = "Edit";
+            editButton.addEventListener("click", () => editDeal(deal.id));
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "button-danger";
+            deleteButton.textContent = "Delete";
+            deleteButton.addEventListener("click", () => deleteDeal(deal.id));
+
+            manageActions.appendChild(editButton);
+            manageActions.appendChild(deleteButton);
+            item.appendChild(manageActions);
+            list.appendChild(item);
+          });
+        }
+
+        column.appendChild(header);
+        column.appendChild(list);
+        boardEl.appendChild(column);
+      });
+    }
+  </script>
+</body>
+</html>
