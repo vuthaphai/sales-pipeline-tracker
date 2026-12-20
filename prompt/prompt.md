@@ -10,6 +10,7 @@ Each deal has:
 ## Required UI and behavior
 - Show the pipeline as **columns by stage**.
 - Show the **total deal value per stage** at each column header.
+- Show the **number of deals per stage (item count)** at each column header.
 - Start with **5 example deals** so the UI is populated on first load.
 - One-tap stage actions:
   - Main flow: `Lead -> Qualified -> Proposal -> Won`
@@ -19,6 +20,14 @@ Each deal has:
   - Add a new deal
   - Edit an existing deal
   - Delete a deal
+
+## Pipeline totals summary
+- Add a top **Pipeline Totals** summary section.
+- Show:
+  - Total pipeline value
+  - Total pipeline item count
+  - Total value for each stage
+  - Item count for each stage
 
 ## Persistence
 - Save all deals in browser local storage.

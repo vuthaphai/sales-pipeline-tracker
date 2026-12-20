@@ -135,6 +135,13 @@
       font-weight: 700;
     }
 
+    .summary-meta {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
     .stage {
       background: var(--card);
       border: 1px solid var(--border);
@@ -164,6 +171,13 @@
       margin-top: 2px;
       color: var(--accent);
       font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .stage-count {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.8rem;
       font-weight: 600;
     }
 
@@ -606,12 +620,21 @@
         .reduce((sum, d) => sum + d.value, 0);
     }
 
+    function stageCount(stageName) {
+      return deals.filter((d) => d.stage === stageName).length;
+    }
+
+    function formatDealCount(count) {
+      return `${count} ${count === 1 ? "deal" : "deals"}`;
+    }
+
     function renderSummary() {
       pipelineSummaryEl.innerHTML = "";
 
       const pipelineTotal = deals.reduce((sum, deal) => sum + deal.value, 0);
-      const allCards = [{ label: "Total Pipeline", value: pipelineTotal }]
-        .concat(stages.map((stage) => ({ label: stage, value: stageTotal(stage) })));
+      const pipelineDealCount = deals.length;
+      const allCards = [{ label: "Total Pipeline", value: pipelineTotal, count: pipelineDealCount }]
+        .concat(stages.map((stage) => ({ label: stage, value: stageTotal(stage), count: stageCount(stage) })));
 
       allCards.forEach((card) => {
         const cardEl = document.createElement("article");
@@ -619,6 +642,7 @@
         cardEl.innerHTML = `
           <p class="summary-label">${card.label}</p>
           <p class="summary-value">${money.format(card.value)}</p>
+          <p class="summary-meta">${formatDealCount(card.count)}</p>
         `;
         pipelineSummaryEl.appendChild(cardEl);
       });
@@ -638,6 +662,7 @@
         header.innerHTML = `
           <h2 class="stage-name">${stage}</h2>
           <div class="stage-total">${money.format(stageTotal(stage))}</div>
+          <div class="stage-count">${formatDealCount(stageDeals.length)}</div>
         `;
 
         const list = document.createElement("ul");

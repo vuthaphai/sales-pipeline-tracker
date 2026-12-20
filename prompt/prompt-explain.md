@@ -1,8 +1,16 @@
 # Prompt Explanation
 
 ## Original Prompt
+This is my intent:
 
-> Build me a simple sales pipeline tracker as an artifact that I can open on my phone. Each deal has a company name, a contact, a value in dollars and a stage: Lead, Qualified, Proposal, Won or Lost. Show the deals in columns by stage, let me move a deal to the next stage with one tap, and show the total value of each stage at the top. Start it with five example deals so I can see how it works, and make it easy to use on a small screen.
+> Build me a simple sales pipeline tracker as an artifact that I can open on my phone. Each deal has a company name, a contact, a value in dollars and a stage: Lead, Qualified, Proposal, Won or Lost. Show the deals in columns by stage, let me move a deal to the next stage with one tap, and show the total value of each stage at the top. Also show the number of deals in each stage (item count), both in each stage column header and in the top pipeline summary. Start it with five example deals so I can see how it works, and make it easy to use on a small screen.
+
+Do not start development yet. First, please write a detailed Spec and get my OK.
+
+--next--
+OK that’s approved. Don’t start the build yet. First, please write a detailed Plan with success criteria.
+--next--
+OK – please start the build
 
 ---
 

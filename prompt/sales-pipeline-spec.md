@@ -59,9 +59,12 @@ Actions per deal:
 
 ### 5.2 Totals
 - Show **stage total** in each column header.
+- Show **stage item count** in each column header.
 - Show a **Pipeline Totals summary** section with:
   - Total pipeline value
+  - Total pipeline item count
   - Total for each stage
+  - Item count for each stage
 - Totals update immediately after any data change.
 
 ### 5.3 Deal Management Form
