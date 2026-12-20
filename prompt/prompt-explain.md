@@ -61,3 +61,24 @@ Instead of only describing the idea, it converts intent into:
 - Higher reliability for code generation
 - Fewer back-and-forth corrections
 - Easier handoff to developers/agents and easier testing
+
+---
+
+## 3) Business context for the stage options
+
+These options match a **human-driven B2B sales process** where deals don’t move perfectly forward.
+
+Typical businesses that use this:
+- **Software/SaaS sales** (selling subscriptions to companies)
+- **Agencies/consulting firms** (service contracts)
+- **IT vendors/equipment suppliers**
+- **Commercial real estate brokers**
+- **Wholesale/distribution account sales**
+
+Why these options are realistic:
+- **Move Forward**: normal progression as confidence increases.
+- **Back**: real deals often regress (budget cut, new decision maker, missing requirement).
+- **Mark as Lost**: customer says no, delays indefinitely, or chooses competitor.
+- **Edit/Delete**: update bad data or remove duplicate/test deals.
+
+So this is a practical “small CRM-style pipeline” flow for businesses with relationship-based sales cycles, not one-click e-commerce.
