@@ -14,8 +14,10 @@ Each deal has:
 - Start with **5 example deals** so the UI is populated on first load.
 - One-tap stage actions:
   - Main flow: `Lead -> Qualified -> Proposal -> Won`
+  - Allow moving backward one stage when applicable
+  - For `Lost`, allow moving back to `Proposal` (re-open)
   - Non-final deals can be marked directly as `Lost`
-  - `Won` and `Lost` are final stages
+  - `Won` and `Lost` have no forward move
 - Add deal management:
   - Add a new deal
   - Edit an existing deal

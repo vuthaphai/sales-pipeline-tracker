@@ -354,6 +354,12 @@
       Qualified: "Proposal",
       Proposal: "Won"
     };
+    const previousStageMap = {
+      Qualified: "Lead",
+      Proposal: "Qualified",
+      Won: "Proposal",
+      Lost: "Proposal"
+    };
     const storageKey = "sales-pipeline-tracker-v1";
     const starterDeals = [
       { id: 1, company: "Acme Corp", contact: "Mia Turner", value: 12500, stage: "Lead" },
@@ -510,6 +516,24 @@
       }
 
       deal.stage = nextStage;
+      if (saveDeals(deals)) {
+        clearStatus();
+      }
+      render();
+    }
+
+    function moveToPreviousStage(dealId) {
+      const deal = deals.find((d) => d.id === dealId);
+      if (!deal) {
+        return;
+      }
+
+      const previousStage = previousStageMap[deal.stage];
+      if (!previousStage) {
+        return;
+      }
+
+      deal.stage = previousStage;
       if (saveDeals(deals)) {
         clearStatus();
       }
@@ -677,37 +701,44 @@
           stageDeals.forEach((deal) => {
             const item = document.createElement("li");
             item.className = "deal";
-
-            const isFinalStage = stage === "Won" || stage === "Lost";
             item.innerHTML = `
               <h3 class="company">${deal.company}</h3>
               <p class="contact">${deal.contact}</p>
               <p class="value">${money.format(deal.value)}</p>
             `;
 
-            if (isFinalStage) {
-              const button = document.createElement("button");
-              button.type = "button";
-              button.disabled = true;
-              button.textContent = "Final stage";
-              item.appendChild(button);
-            } else {
-              const actions = document.createElement("div");
-              actions.className = "deal-actions";
+            const actions = document.createElement("div");
+            actions.className = "deal-actions";
 
+            const previousStage = previousStageMap[stage];
+            if (previousStage) {
+              const backButton = document.createElement("button");
+              backButton.type = "button";
+              backButton.className = "button-secondary";
+              backButton.textContent = "Back";
+              backButton.addEventListener("click", () => moveToPreviousStage(deal.id));
+              actions.appendChild(backButton);
+            }
+
+            const nextStage = nextStageMap[stage];
+            if (nextStage) {
               const nextButton = document.createElement("button");
               nextButton.type = "button";
-              nextButton.textContent = `Move to ${nextStageMap[stage]}`;
+              nextButton.textContent = `Move to ${nextStage}`;
               nextButton.addEventListener("click", () => moveToNextStage(deal.id));
+              actions.appendChild(nextButton);
+            }
 
+            if (stage !== "Won" && stage !== "Lost") {
               const lostButton = document.createElement("button");
               lostButton.type = "button";
               lostButton.className = "button-secondary";
               lostButton.textContent = "Mark as Lost";
               lostButton.addEventListener("click", () => markAsLost(deal.id));
-
-              actions.appendChild(nextButton);
               actions.appendChild(lostButton);
+            }
+
+            if (actions.children.length > 0) {
               item.appendChild(actions);
             }
 

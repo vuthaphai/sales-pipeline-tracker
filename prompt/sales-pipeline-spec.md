@@ -33,16 +33,18 @@ Starter data:
 ## 4) Stage Rules
 - Main progression path:
   - `Lead -> Qualified -> Proposal -> Won`
-- `Lost` is an alternate terminal stage.
-- Terminal stages:
-  - `Won` and `Lost` are final (no further progression).
+- Backward path:
+  - `Qualified -> Lead`
+  - `Proposal -> Qualified`
+  - `Won -> Proposal`
+  - `Lost -> Proposal` (re-open path)
+- `Lost` remains an alternate outcome stage, but can be reopened back to `Proposal`.
 
 Actions per deal:
-- If stage is `Lead`, `Qualified`, or `Proposal`:
-  - Show **Move to Next Stage**
-  - Show **Mark as Lost**
-- If stage is `Won` or `Lost`:
-  - Show disabled **Final stage** indicator.
+- Show **Move to Next Stage** when a forward stage exists.
+- Show **Move Back** when a previous stage exists.
+- Show **Mark as Lost** for non-final forward stages (`Lead`, `Qualified`, `Proposal`).
+- `Won` and `Lost` have no forward move.
 
 ---
 
@@ -117,12 +119,13 @@ Actions per deal:
 2. Exactly 5 stages are shown as columns.
 3. 5 starter deals appear on first launch.
 4. Deals can move forward only through Lead→Qualified→Proposal→Won.
-5. Non-final deals can be marked Lost directly.
-6. Won/Lost deals are final and cannot be advanced.
-7. Column totals and summary totals always reflect current data.
-8. User can add/edit/delete deals.
-9. Data persists after refresh via localStorage.
-10. Layout remains usable on phone, tablet/iPad, and desktop.
+5. Deals can move backward when a previous stage exists.
+6. Non-final forward stages can be marked Lost directly.
+7. Lost deals can be reopened by moving back to Proposal.
+8. Column totals and summary totals always reflect current data.
+9. User can add/edit/delete deals.
+10. Data persists after refresh via localStorage.
+11. Layout remains usable on phone, tablet/iPad, and desktop.
 
 ---
 

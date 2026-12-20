@@ -13,8 +13,10 @@ Requirements:
   - Item count for each stage
 - One-tap stage actions:
   - Lead -> Qualified -> Proposal -> Won
+  - Allow moving backward one stage when applicable
+  - For Lost stage, allow moving back to Proposal (re-open)
   - Mark non-final deals as Lost
-  - Won and Lost are final stages
+  - Won and Lost have no forward move
 - Include add/edit/delete deal actions.
 - Start with five sample deals.
 - Persist data in browser local storage.
